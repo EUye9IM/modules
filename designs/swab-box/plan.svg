@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="830" viewBox="0 0 1160 830">
+<title>单头棉签盒 · 角孔与斜滑盖</title>
+<defs>
+<style>text{font:18px 'PingFang SC','Microsoft YaHei',sans-serif;fill:#193a48}.h{font-size:23px;font-weight:600}.s{font-size:16px;fill:#456579}.dim{stroke:#456579;stroke-width:1.4;fill:none}.orange{fill:#b24b19}.arrow{stroke:#be521d;stroke-width:3;fill:none;marker-end:url(#tip)}</style>
+<marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#be521d" d="M0 0L6 3 0 6Z"/></marker>
+<!-- 局部坐标单位为 mm，孔心为小盖运动原点。 -->
+<g id="lid">
+<rect width="60" height="35" rx="5" fill="#d5f0ea" stroke="#196b66" stroke-width=".25"/>
+<rect x="2" y="2" width="56" height="31" rx="3" fill="none" stroke="#428780" stroke-width=".2" stroke-dasharray=".7 .6"/>
+<path d="M4 14v7m1.5-7v7M7 14v7" stroke="#619e97" stroke-width=".55" stroke-linecap="round"/>
+<circle cx="55" cy="5" r="3" fill="white" stroke="#153947" stroke-width=".25"/>
+<g transform="translate(55 5) rotate(135)" fill="#427578"><rect x="7" y="4.75" width="21" height="1.4" rx=".35"/><rect x="7" y="-6.15" width="21" height="1.4" rx=".35"/></g>
+</g>
+<g id="tab"><path d="M0 -4.5H19Q20 -4.5 20 -3.5V3.5Q20 4.5 19 4.5H0A4.5 4.5 0 0 1 0 -4.5Z" fill="#ffce95" stroke="#ac531f" stroke-width=".22"/><path d="M12 -2.6v5.2m1.5-5.2v5.2M15 -2.6v5.2" stroke="#b4612a" stroke-width=".52" stroke-linecap="round"/></g>
+<g id="closed"><use href="#lid"/><use href="#tab" transform="translate(55 5) rotate(135)"/></g>
+</defs>
+<rect width="1160" height="830" fill="#eef4f5"/>
+<text x="35" y="51" style="font-size:30px;font-weight:bold">单头棉签盒　/　角孔与斜滑盖</text><text x="914" y="49" class="s">02　待确认　·　单位 mm</text>
+<g fill="white"><rect x="25" y="80" width="633" height="495" rx="16"/><rect x="673" y="80" width="462" height="495" rx="16"/><rect x="25" y="590" width="1110" height="216" rx="16"/></g>
+<text x="50" y="122" class="h">01　取用位置</text><text x="405" y="121" class="s">虚线为盒体内壁投影</text>
+<g transform="translate(85 180) scale(9)"><use href="#lid"/><use href="#tab" transform="translate(55 5) rotate(135) translate(9 0)"/></g>
+<path class="dim" d="M85 173V146M625 173V146M85 157H333M377 157H625M77 180H49M77 495H49M60 180V318M60 357V495"/><text x="344" y="163">60</text><text x="49" y="344">35</text>
+<path class="arrow" d="M480 221L385 316"/><text x="286" y="209" class="orange">沿 45° 向内滑开</text><text x="275" y="239" class="s">行程 9</text>
+<text x="52" y="543">大盖沿长边向右抽出装填，小盖随大盖一起移动。</text>
+<text x="699" y="122" class="h">02　右上角放大 · 移去小盖</text>
+<g transform="translate(925 300)">
+<path d="M-206 -140H0A140 140 0 0 1 140 0V140H84V0A84 84 0 0 0 0 -84H-206Z" fill="#d5f0ea" stroke="#196b66" stroke-width="2"/>
+<circle r="84" fill="#fff1db" stroke="#b65320" stroke-width="2.5"/>
+<path d="M0 -84A84 84 0 0 1 84 0" fill="none" stroke="#166e63" stroke-width="6"/>
+<path d="M-105 0H147M0 -146V104" stroke="#607d82" stroke-dasharray="7 5"/>
+<path class="dim" d="M0 0L-59 59H-146"/>
+<text x="-187" y="47">Ø6</text><text x="-184" y="-97">壁厚 2</text>
+<path class="dim" d="M60 -60L91 -102H148"/><text x="104" y="-112">R3</text>
+<path class="dim" d="M0 113H140M0 102V124M140 102V124"/><text x="65" y="137">5</text>
+</g>
+<text x="699" y="479">孔心距两条外边各 5，距内壁各 3。</text>
+<text x="699" y="511">绿色圆弧是孔与内角重合的部分。</text>
+<text x="699" y="543" class="s">大盖导轨避开孔下方，保持内壁平顺。</text>
+<use href="#closed" transform="translate(51 619) scale(4.6)"/>
+<text x="363" y="635" class="h">03　关闭位置</text><text x="363" y="671">小盖宽 9，前端 R4.5，关闭时圆头与孔同心。</text>
+<text x="363" y="704">两条导轨固定在大盖上，夹持小盖后段。滑轨单边间隙暂定 0.25。</text>
+<text x="363" y="737">盒内净高 104，底厚 2。木棒朝上，棉头朝下。</text>
+<text x="363" y="774" class="orange">滑开 → 向孔角倾倒 → 捏住一根 → 摆正盒子 → 抽出</text>
+</svg>

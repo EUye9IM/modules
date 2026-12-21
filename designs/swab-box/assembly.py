@@ -1,0 +1,50 @@
+"""静态与运动检查。定位凸点属于弹性接触区。"""
+from build123d import Pos, Box, Compound, Color
+from slider import place
+from parameters import (L,Y,RAIL,SEAT,START,WIDTH,PIN,FOOT,TRAVEL,UNDER,PLAY,
+                        RELIEF_DEPTH,RELIEF_WIDTH,HOLE,ANGLE,sqrt)
+from build123d import Rot
+
+
+def check(a, b, allowed=None):
+    common = a & b
+    if not common or common.volume < 1e-6:
+        return 0
+    if allowed is not None:
+        common = common - allowed
+        if not common or common.volume < 1e-6:
+            return 1
+    raise ValueError(f'非定位区干涉: {common.volume} mm³, {common.bounding_box()}')
+
+
+def verify(body, test, lid, tab):
+    closed = place(tab)
+    for part in (body,test,lid,tab):
+        assert part.is_valid and len(part.solids()) == 1 and part.volume > 0
+    for shell in (body,test):
+        assert not check(shell,lid) and not check(shell,closed)
+    # 最大横向投影和按到底时的竖向余量覆盖整个抽出过程。
+    lateral = (RELIEF_WIDTH-(PIN+WIDTH+2*FOOT)/sqrt(2))/2
+    vertical = RELIEF_DEPTH + UNDER - PLAY
+    assert min(lateral,vertical) > .2
+    print(f'让位槽单侧余量 {lateral:.3f}，按到底时竖向余量 {vertical:.3f} mm')
+    detent = Pos(*HOLE,0)*Rot(Z=ANGLE)*Pos(START+PIN+.65,-1.5,1)*Box(2,1,4)
+    for i in range(int(TRAVEL*2)+1):
+        s = i/2
+        moving = place(tab,s)
+        check(test,moving)
+        check(lid,moving,None if s in (0,TRAVEL) else detent)
+    for x in [0.5,*range(1,int(L)+3)]:
+        check(test,Pos(x,0,0)*closed)
+        allowed = Pos(SEAT+x,Y+RAIL,-1)*Box(4,1,3)
+        check(test,Pos(x,0,0)*lid,allowed)
+    print('双盖行程采样通过，仅允许定位区弹性接触')
+
+
+def assembly(body,lid,tab):
+    t = place(tab)
+    for part, name, color in zip((body,lid,t),('body','lid','slider'),
+                                  ((.47,.66,.8),(.28,.7,.62),(1,.64,.23))):
+        part.label=name
+        part.color=Color(*color)
+    return Compound(children=[body,lid,t],label='swab_box')

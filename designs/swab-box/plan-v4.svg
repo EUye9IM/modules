@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1290" viewBox="0 0 1200 1290">
+<title>V4 棉签盒 · 弹性滑槽与外包滑盖</title>
+<defs>
+<style>text{font:18px 'PingFang SC',sans-serif;fill:#17394b}.h{font-size:23px;font-weight:bold}.s{font-size:16px;fill:#476274}.p{fill:#d4eee8;stroke:#237769;stroke-width:2}.cap{fill:#ffd69f;stroke:#ae541e;stroke-width:2}.line{fill:none;stroke:#456576;stroke-width:1.5}.red{fill:#b54725}</style>
+<g id="cut" stroke="#245365" stroke-width=".11" fill="white">
+<circle r="3"/><path d="M9.25 -1.8H23.25V1.8H15.95Q15.55 1.8 15.15 1.4Q14.85 1.1 14.55 1.4L14.3 1.8H9.25Z"/>
+<rect x="8" y="3" width="16.5" height=".8" rx=".4"/>
+</g>
+<g id="slider"><path d="M0 -4.8H25Q26 -4.8 26 -3.8V4.8Q26 4.8 25 4.8H0A4.8 4.8 0 0 1 0 -4.8Z" fill="#ffbc69" fill-opacity=".46" stroke="#b55d24" stroke-width=".14"/><rect x="9.25" y="-1.6" width="5" height="3.2" rx=".13" fill="#dc772e" stroke="#933c15" stroke-width=".1"/><path d="M10.15 -3v6m1.6-6v6m1.6-6v6" stroke=" #77350f" stroke-width=".8"/></g>
+</defs>
+<rect width="1200" height="1290" fill="#edf3f5"/><text x="34" y="52" style="font-size:31px;font-weight:bold">V4　棉签盒 / 双盖定位与试印件</text><text x="926" y="50" class="s">二维方案待确认　·　mm</text>
+<g fill="white"><rect x="24" y="80" width="524" height="403" rx="15"/><rect x="564" y="80" width="612" height="403" rx="15"/><rect x="24" y="500" width="1152" height="211" rx="15"/><rect x="24" y="728" width="558" height="249" rx="15"/><rect x="598" y="728" width="578" height="249" rx="15"/></g>
+<text class="h" x="49" y="120">01　俯视 · 小盖打开</text>
+<g transform="translate(60 150) scale(7.5)"><rect width="60" height="35" rx="5" fill="#d4eee8" stroke="#237769" stroke-width=".3"/><rect x="2" y="2" width="56" height="31" rx="3" fill="none" stroke="#237769" stroke-dasharray=".7 .6" stroke-width=".15"/><g transform="translate(55 5) rotate(135)"><use href="#cut"/><use href="#slider" x="9"/></g></g>
+<text x="95" y="213">Ø6 孔与内角 R3 同心</text><path class="line" d="M290 206L449 188"/><text x="100" y="279">45° 向内滑开</text><path d="M380 188L285 283m0 -16v16h16" fill="none" stroke="#b45720" stroke-width="3"/>
+<text x="49" y="454" class="s">盒身 60 × 35，壁厚 2。外包盖的侧裙另占宽度。</text>
+<text x="590" y="120" class="h">02　横向凹纹对准下方连接柱</text>
+<g transform="translate(681 218) scale(13)"><use href="#cut"/><use href="#slider"/></g>
+<g transform="translate(681 379) scale(13)"><use href="#cut"/><use href="#slider" x="9"/></g>
+<text x="578" y="224">关</text><text x="578" y="385">开</text><text x="1036" y="218">柱靠左端</text><text x="1036" y="245" class="s">越过卡点</text>
+<path class="line" d="M681 302H798m-117 -6v12m117 -12v12"/><text x="815" y="308">行程 9</text>
+<text x="590" y="467" class="s">三道凹纹各长 6、宽 0.8、深 0.4，间距 1.6（中心距）。</text>
+<text class="h" x="48" y="538">03　大盖开槽 · 移去小盖</text>
+<g transform="translate(-104 604) scale(24)"><path d="M9.25 -1.8H23.25V1.8H15.95Q15.55 1.8 15.15 1.4Q14.85 1.1 14.55 1.4L14.3 1.8H9.25Z" fill="#eff5f8" stroke="#245365" stroke-width=".08"/><rect x="8" y="3" width="16.5" height=".8" rx=".4" fill="#edf3f5" stroke="#245365" stroke-width=".08"/><rect x="9.25" y="-1.6" width="5" height="3.2" rx=".1" fill="#f9c484" stroke="#b55d24" stroke-width=".06"/></g>
+<text x="139" y="613">关闭位置</text><text x="305" y="609">主槽 14 × 3.6</text><path d="M239.2 647.2L245.2 637.6Q252.4 630.4 259.6 637.6Q269.2 647.2 278.8 647.2" stroke="#c5492a" stroke-width="3" fill="none"/>
+<text x="565" y="548">矩形柱 5 × 3.2，沿长边滑动，限制小盖转动。</text><text x="565" y="588" class="red">关闭端设圆滑凸点，局部净宽 3.05，越过后回弹。</text><text x="565" y="629">辅助槽 16.5 × 0.8，两槽间留 1.2 宽的弹性条。</text><text x="565" y="670" class="s">尺寸为试印起点，装配力与开盖力需用同材料小样验证。</text>
+<text class="h" x="48" y="766">04　小盖横剖 · 单侧弹性让位</text>
+<path class="p" d="M66 837H212V880H66ZM292 837H319V880H292ZM337 837H415V880H337Z"/><path class="cap" d="M144 800H360V831H288V887H300L288 899H216L204 887H216V831H144Z"/>
+<path class="line" d="M327 855L381 806H422"/><text x="428" y="811" class="s">辅助槽</text><text x="428" y="863" class="s">大盖</text><text x="48" y="932" class="s">先挂入固定侧，再压入弹性侧。底脚斜面引导装配。</text><text x="48" y="957" class="s">底脚在盒内凸出，避开 Ø6 取签孔。</text>
+<text class="h" x="622" y="766">05　大盖与盒身 · 单侧横剖</text>
+<path class="p" d="M646 787H864V896H808V876L830 854V819H646Z"/><path d="M741 826H822V851L800 873V919H741Z" stroke="#355e79" stroke-width="2" fill="#b5d1e2"/>
+<path class="line" d="M815 864L875 895H907"/><text x="920" y="902">45° 配合面</text><text x="894" y="816">外包盖</text><text x="646" y="904">盒内</text><text x="750" y="908" class="s">盒壁</text>
+<text x="622" y="942" class="s">两长边镜像，沿盒长抽装。盒体直立，大盖外顶面朝下。</text><text x="622" y="965" class="s">斜面法向间隙暂取 0.25。剖面为示意，非等比例。</text>
+<g fill="white"><rect x="24" y="994" width="558" height="270" rx="15"/><rect x="598" y="994" width="578" height="270" rx="15"/></g>
+<text x="48" y="1033" class="h">06　大盖定位 · 沿长边局部俯剖</text>
+<path class="p" d="M63 1062H536V1162H510V1092H289Q270 1092 263 1106Q254 1122 245 1106Q238 1092 219 1092H63Z"/>
+<path d="M63 1100H224Q232 1100 239 1113Q254 1136 269 1113Q276 1100 284 1100H510V1162H63" fill="#b5d1e2" stroke="#355e79" stroke-width="2"/>
+<text x="76" y="1084" class="s">PETG 侧裙</text><text x="76" y="1140" class="s">PLA 盒壁</text><text x="320" y="1140" class="s">向右抽出 →</text>
+<text x="48" y="1202" class="s">右端挡边对齐孔位。单侧圆凸点落入盒壁浅窝，</text><text x="48" y="1232" class="s">越过时侧裙外让约 0.15，试印检查阻力和回弹。</text>
+<text x="622" y="1033" class="h">07　同参数试印 · 只缩短盒身</text>
+<path d="M640 1113H832V1184H640Z" fill="#b5d1e2" stroke="#355e79" stroke-width="2"/><path class="p" d="M633 1103H839V1130H633Z"/><rect class="cap" x="734" y="1092" width="79" height="11" rx="4"/>
+<path class="line" d="M649 1150H821M649 1145V1155M821 1145V1155"/><text x="683" y="1174" class="s">完整长度 60</text>
+<text x="866" y="1083">PETG　完整小盖</text><text x="866" y="1124">PETG　完整大盖</text><text x="866" y="1165">PLA　盒口段高 15</text>
+<text x="622" y="1202" class="s">保留整圈盒口、两侧滑轨、端挡与定位窝，底部敞开。</text><text x="622" y="1232" class="s">两盖可直接用于成品。试印验证装配、定位和滑动。</text></svg>
