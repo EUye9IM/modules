@@ -41,7 +41,7 @@ def main():
     assert readback.is_valid and len(readback.solids()) == 3
     for part in (b,test,l,t):
         name=part.label
-        if name in ('lid','slider'):
+        if name == 'slider':
             part = Rot(X=180)*part
         box = part.bounding_box()
         part = Pos(-box.center().X,-box.center().Y,-box.min.Z)*part

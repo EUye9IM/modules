@@ -1,7 +1,7 @@
 """静态与运动检查。定位凸点属于弹性接触区。"""
 from build123d import Pos, Box, Compound, Color
 from slider import place
-from parameters import (L,Y,RAIL,SEAT,START,WIDTH,PIN,FOOT,TRAVEL,UNDER,PLAY,
+from parameters import (L,EDGE,SEAT,START,WIDTH,PIN,FOOT,TRAVEL,UNDER,PLAY,
                         RELIEF_DEPTH,RELIEF_WIDTH,HOLE,ANGLE,sqrt)
 from build123d import Rot
 
@@ -34,10 +34,19 @@ def verify(body, test, lid, tab):
         moving = place(tab,s)
         check(test,moving)
         check(lid,moving,None if s in (0,TRAVEL) else detent)
+    # 固定连接柱中心，验证两侧槽壁均限制小盖偏转。
+    pivot = START + PIN/2
+    for angle in (-1, 1):
+        tilted = Pos(pivot,0,0)*Rot(Z=angle)*Pos(-pivot,0,0)*tab
+        contact = lid & place(tilted)
+        assert contact and contact.volume > 1e-5
+    # 两侧同时越过定位窝，压入量由弹片吸收。
+    contacts = (test & (Pos(2,0,0)*lid)).solids()
+    assert len(contacts)==2 and {c.center().Y > 0 for c in contacts} == {True,False}
     for x in [0.5,*range(1,int(L)+3)]:
         check(test,Pos(x,0,0)*closed)
-        allowed = Pos(SEAT+x,Y+RAIL,-1)*Box(4,1,3)
-        check(test,Pos(x,0,0)*lid,allowed)
+        allowed = [Pos(SEAT+x,sign*EDGE,1)*Box(3.2,1,2) for sign in (-1,1)]
+        check(test,Pos(x,0,0)*lid,Compound(children=allowed))
     print('双盖行程采样通过，仅允许定位区弹性接触')
 
 

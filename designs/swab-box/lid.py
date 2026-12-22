@@ -1,7 +1,9 @@
-"""外包滑盖、单侧定位凸点与弹性条。"""
-from build123d import Box, RectangleRounded, Pos, Rot, Plane, Cylinder, SlotOverall, mirror, extrude, Wire, Edge, Face
-from parameters import (X,L,Y,EDGE,OUT,GAP,THICK,TOP,SEAT,BUMP,SNAP,HOLE,ANGLE,
-                        SKIN,LID_RADIUS,BAND,START,PIN,SLOT,NECK,TRAVEL,section,sqrt)
+"""平底滑盖、内嵌导向槽与左右两条弹片。"""
+from build123d import (Box, RectangleRounded, Pos, Rot, Plane, Cylinder, SlotOverall,
+                       mirror, extrude, Wire, Edge, Face, Axis, fillet)
+from parameters import (HALF_L,HALF_W,GAP,THICK,TOP,SEAT,BUMP,BUMP_Y,HOLE,ANGLE,
+                        LID_RADIUS,START,PIN,SLOT,NECK,TRAVEL,section,SLANT,PLATE_TOP,
+                        RECESS,GUIDE_RADIUS,SPRING_LEN,SPRING_WIDTH)
 
 
 def slot_tool():
@@ -17,20 +19,29 @@ def slot_tool():
     return extrude(Face(Wire(edges)),amount=TOP+1)
 
 
+def pocket():
+    # 圆头与取签孔同心，末端给小盖保留 0.3 行程余量。
+    end = 26 + TRAVEL + .3
+    depth = RECESS + .5
+    tool = Pos(end/2,0,TOP+depth/2)*Box(end,2*GUIDE_RADIUS,depth)
+    tool = fillet(tool.edges().filter_by(Axis.Z).group_by(Axis.X)[-1],1.2)
+    return tool + Pos(0,0,TOP+depth/2)*Cylinder(GUIDE_RADIUS,depth)
+
+
 def lid():
-    length = L + SKIN
-    outline = RectangleRounded(length, 2*OUT, LID_RADIUS)
-    cover = Pos(SKIN/2,0,GAP)*extrude(outline,amount=THICK)
-    inner = EDGE+GAP
-    low = Y+.35
-    z = -BAND + GAP*(sqrt(2)-1)
-    side = section(Plane.YZ.offset(-X+LID_RADIUS),[(inner,GAP+.1),(OUT,GAP+.1),(OUT,-4.2),
-                   (low,-4.2),(low,z-inner+low),(inner,z)],length-2*LID_RADIUS)
-    cover = cover + side + mirror(side,about=Plane.XZ)
-    cover += Pos(X+SKIN/2,0,-.85)*Box(SKIN,2*(OUT-LID_RADIUS),2.4)
-    bump = Pos(SEAT,EDGE+BUMP-SNAP,-.7)*Cylinder(BUMP,2.1)
-    cover += bump & (Pos(SEAT,OUT-2,0)*Box(5,4,5))
+    plate = RectangleRounded(2*HALF_L,2*HALF_W,LID_RADIUS)
+    cover = Pos(0,0,GAP)*extrude(plate,amount=THICK+RECESS)
+    bevel = section(Plane.YZ.offset(-HALF_L-1),[
+        (HALF_W-SLANT-1,PLATE_TOP+1),(HALF_W+1,PLATE_TOP-SLANT-1),
+        (HALF_W+1,PLATE_TOP+1)],2*HALF_L+2)
+    # 凸点位于直壁段，弹性槽在内腔投影之外。
+    bump = Pos(SEAT,BUMP_Y,GAP+.7)*Cylinder(BUMP,1.4)
+    spring = Pos(SEAT,HALF_W-2,0)*extrude(SlotOverall(SPRING_LEN,SPRING_WIDTH),amount=PLATE_TOP+1)
+    for tool in (bevel,spring):
+        cover = cover - tool - mirror(tool, about=Plane.XZ)
+    cover = cover + bump + mirror(bump, about=Plane.XZ)
     frame = Pos(*HOLE,0)*Rot(Z=ANGLE)
+    cover -= frame*pocket()
     cover -= Pos(*HOLE,1)*Cylinder(3,5)
     cover -= frame*mirror(slot_tool(),about=Plane.XZ)
     cover -= frame*Pos(16.25,-3.4,0)*extrude(SlotOverall(16.5,.8),amount=TOP+1)
