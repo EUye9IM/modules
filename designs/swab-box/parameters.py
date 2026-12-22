@@ -1,6 +1,6 @@
 """毫米。盒口中心为原点，+X 为大盖抽出方向。"""
 from math import sqrt
-from build123d import Plane, Polygon, extrude
+from build123d import Plane, Polygon, RectangleRounded, Pos, extrude
 
 L, W, WALL, BOTTOM, INNER_R = 60., 35., 2., 2., 3.
 HEIGHT, TEST_HEIGHT = 104. + BOTTOM, 15.
@@ -10,10 +10,14 @@ HOLE = (X-R, Y-R)
 GAP, THICK, RECESS = .25, 2., 1.2
 TOP = GAP + THICK
 PLATE_TOP = TOP + RECESS
-HALF_L, HALF_W, LID_RADIUS = 31.5, 20., 5.
-TRACK, SLANT, SKIN = 24.5, 1.4, 1.75
+HALF_W, SLANT, SKIN = 20., 1.4, 1.75
+TRACK, CY = HOLE
+SEAM = .25
 EDGE = HALF_W + GAP
 OUT = EDGE + SKIN
+FLARE = OUT - Y
+END = X + FLARE
+RIM_IN = HALF_W - SLANT
 BEVEL_SUM = HALF_W + PLATE_TOP - SLANT
 LIP_SUM = BEVEL_SUM + GAP*sqrt(2)
 LIP_TOP = LIP_SUM - (HALF_W-SLANT)
@@ -32,3 +36,10 @@ UNDER = GAP - PLAY - FOOT
 
 def section(plane: Plane, points, length):
     return extrude(plane * Polygon(*points, align=None), amount=length, dir=plane.z_dir)
+
+
+def outline(half_width, z=0., extension=0.):
+    """共用四角圆心；延长右端供滑轨和大盖在接缝处截断。"""
+    radius = half_width - CY
+    return Pos(extension/2, 0, z)*RectangleRounded(
+        2*(TRACK+radius)+extension, 2*half_width, radius)

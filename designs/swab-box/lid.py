@@ -1,8 +1,8 @@
 """平底滑盖、内嵌导向槽与左右两条弹片。"""
-from build123d import (Box, RectangleRounded, Pos, Rot, Plane, Cylinder, SlotOverall,
+from build123d import (Box, Pos, Rot, Plane, loft, Cylinder, SlotOverall,
                        mirror, extrude, Wire, Edge, Face, Axis, fillet)
-from parameters import (HALF_L,HALF_W,GAP,THICK,TOP,SEAT,BUMP,BUMP_Y,HOLE,ANGLE,
-                        LID_RADIUS,START,PIN,SLOT,NECK,TRAVEL,section,SLANT,PLATE_TOP,
+from parameters import (HALF_W,GAP,THICK,TOP,SEAT,BUMP,BUMP_Y,HOLE,ANGLE,
+                        TRACK,SEAM,OUT,END,LIP_TOP,RIM_IN,outline,START,PIN,SLOT,NECK,TRAVEL,SLANT,PLATE_TOP,
                         RECESS,GUIDE_RADIUS,SPRING_LEN,SPRING_WIDTH)
 
 
@@ -28,17 +28,25 @@ def pocket():
     return tool + Pos(0,0,TOP+depth/2)*Cylinder(GUIDE_RADIUS,depth)
 
 
+def plate():
+    # 直边与左端圆角使用相同的导向斜面。
+    joint = TRACK + SEAM
+    blank = loft([outline(HALF_W,GAP,15),outline(HALF_W,PLATE_TOP-SLANT,15),
+                  outline(RIM_IN,PLATE_TOP,15)],ruled=True)
+    blank -= Pos(joint+15,0,0)*Box(30,2*OUT+2,12)
+    # 右端两个圆角与盖一体，包边只向上加厚，底面贴床。
+    cap = extrude(outline(OUT,GAP), amount=LIP_TOP-GAP)
+    cap &= Pos((joint+END)/2,0,0)*Box(END-joint,2*OUT+2,12)
+    cap -= extrude(outline(RIM_IN,PLATE_TOP),amount=1)
+    return blank + cap
+
+
 def lid():
-    plate = RectangleRounded(2*HALF_L,2*HALF_W,LID_RADIUS)
-    cover = Pos(0,0,GAP)*extrude(plate,amount=THICK+RECESS)
-    bevel = section(Plane.YZ.offset(-HALF_L-1),[
-        (HALF_W-SLANT-1,PLATE_TOP+1),(HALF_W+1,PLATE_TOP-SLANT-1),
-        (HALF_W+1,PLATE_TOP+1)],2*HALF_L+2)
+    cover = plate()
     # 凸点位于直壁段，弹性槽在内腔投影之外。
     bump = Pos(SEAT,BUMP_Y,GAP+.7)*Cylinder(BUMP,1.4)
     spring = Pos(SEAT,HALF_W-2,0)*extrude(SlotOverall(SPRING_LEN,SPRING_WIDTH),amount=PLATE_TOP+1)
-    for tool in (bevel,spring):
-        cover = cover - tool - mirror(tool, about=Plane.XZ)
+    cover = cover - spring - mirror(spring, about=Plane.XZ)
     cover = cover + bump + mirror(bump, about=Plane.XZ)
     frame = Pos(*HOLE,0)*Rot(Z=ANGLE)
     cover -= frame*pocket()

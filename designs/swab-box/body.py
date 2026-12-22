@@ -1,33 +1,33 @@
-"""盒体与无底试印段共用盒口。"""
-from build123d import Box, Plane, RectangleRounded, Pos, Cylinder, extrude, mirror
-from parameters import (L,W,X,Y,R,WALL,INNER_R,BOTTOM,HEIGHT,TEST_HEIGHT,TRACK,
-                        EDGE,OUT,LIP_TOP,LIP_SUM,SEAT,BUMP,BUMP_Y,HALF_L,section,
-                        RELIEF_WIDTH,RELIEF_DEPTH,RELIEF_Y)
+"""盒身与测试段共用整圈托边、三面压边及让位槽。"""
+from build123d import Box, Pos, Cylinder, extrude, loft
+from parameters import (Y, WALL, BOTTOM, HEIGHT, TEST_HEIGHT, TRACK, EDGE, OUT,
+                        LIP_TOP, LIP_SUM, SEAT, BUMP, BUMP_Y, FLARE, END, X,
+                        RELIEF_WIDTH, RELIEF_DEPTH, RELIEF_Y, RIM_IN, outline)
 
 
 def rails():
-    # 外壁 45° 外扩；上缘沿相同斜率内收。两侧凹窝与盖上弹片对应。
-    rail = section(Plane.YZ.offset(-TRACK), [
-        (Y-.4,0),(EDGE,0),(EDGE,LIP_SUM-EDGE),(LIP_SUM-LIP_TOP,LIP_TOP),
-        (OUT,LIP_TOP),(OUT,0),(Y,Y-OUT),(Y-.4,Y-OUT)],2*TRACK)
-    rail -= Pos(SEAT,BUMP_Y,1.05)*Cylinder(BUMP+.15,2.1)
-    return rail + mirror(rail,about=Plane.XZ)
-
-
-def stop():
-    # 关闭时左挡块接触大盖短边，底部斜面支承挡块。
-    outer = HALF_L+1.2
-    return section(Plane.XZ.offset(-8), [(-X+.4,0),(-HALF_L,0),(-HALF_L,3.2),
-                   (-outer,3.2),(-outer,0),(-X,X-outer),(-X+.4,X-outer)],16)
+    # 用同心截面形成连续的 45° 压边，右端在圆角切点结束。
+    shoulder = LIP_SUM - EDGE
+    rail = extrude(outline(OUT), amount=LIP_TOP)
+    rail -= Pos(TRACK+10,0,0)*Box(20,2*OUT+2,12)
+    channel = loft([outline(EDGE,-1,15), outline(EDGE,shoulder,15),
+                    outline(RIM_IN,LIP_TOP,15)],ruled=True)
+    rail -= channel
+    for side in (-1, 1):
+        rail -= Pos(SEAT,side*BUMP_Y,1.05)*Cylinder(BUMP+.15,2.1)
+    return rail
 
 
 def body(test=False):
     h = TEST_HEIGHT if test else HEIGHT
-    shell = extrude(RectangleRounded(L,W,R), amount=-h)
+    shell = extrude(outline(Y,-FLARE),amount=FLARE-h)
+    shell += loft([outline(Y,-FLARE),outline(OUT)],ruled=True)
     depth = h+1 if test else h-BOTTOM
-    shell -= extrude(RectangleRounded(L-2*WALL,W-2*WALL,INNER_R), amount=-depth)
-    shell = shell + rails() + stop()
-    # 关闭小盖后，倒扣沿 +X 穿过端壁。
-    shell -= Pos(X-WALL/2,RELIEF_Y,.5-RELIEF_DEPTH/2)*Box(WALL+1,RELIEF_WIDTH,RELIEF_DEPTH+1)
+    shell -= extrude(outline(Y-WALL),amount=-depth)
+    shell += rails()
+    # 槽贯穿短边和新增的外扩托边，关闭小盖后沿 +X 抽出。
+    start = X-WALL
+    shell -= Pos((start+END)/2,RELIEF_Y,(1-RELIEF_DEPTH)/2)*Box(
+        END-start+2, RELIEF_WIDTH, RELIEF_DEPTH+1)
     shell.label = 'test_body' if test else 'body'
     return shell

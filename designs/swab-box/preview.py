@@ -6,6 +6,7 @@ from body import body
 from lid import lid
 from slider import slider, place
 from parameters import TRAVEL
+from build123d import Pos
 
 S=2
 img=np.full((850*S,1320*S,3),[241,245,247],dtype=np.uint8)
@@ -38,10 +39,12 @@ def draw(parts,eye,scale,center,target):
             img[y0:y1,x0:x1][mask]=np.clip(np.array(col)*(.53+.48*max(0,n@[-.32,-.55,.77])+.14*(n@eye)),0,255)
 
 b,l,t=body(),lid(),slider()
-draw([(b,blue),(l,green),(place(t),orange)],[.65,-1,.64],5.95,(310,455),(0,0,-51))
-draw([(l,green),(place(t,TRAVEL),orange)],[.25,-.6,1.6],6.1,(963,249),(0,0,0))
-draw([(body(True),blue)],[.8,-1,1],6.15,(954,657),(0,0,-5))
+test=body(True)
+draw([(b,blue),(l,blue),(place(t),orange)],[.76,-1,.76],5.7,(310,447),(0,0,-51))
+draw([(test,blue),(l,green),(place(t,TRAVEL),orange)],[.12,-.35,2.1],6.7,(947,243),(0,0,0))
+slide=Pos(35,0,0)
+draw([(test,blue),(slide*l,green),(slide*place(t),orange)],[.46,-1,1.15],5.3,(936,657),(17,0,-4))
 im=Image.fromarray(img).resize((1320,850),Image.Resampling.LANCZOS)
 d=ImageDraw.Draw(im);font=ImageFont.load_default(size=22)
-for p,text in [((50,22),'01   V5   /   CLOSED'),((659,22),'02   OPEN   /   6 mm'),((659,447),'03   FIT TEST   /   V5')]:d.text(p,text,font=font,fill='#193e50')
+for p,text in [((50,22),'01   V5.1   /   CLOSED'),((659,22),'02   OPEN   /   6 mm'),((659,447),'03   REFILL   /   SLIDE OUT')]:d.text(p,text,font=font,fill='#193e50')
 im.save(Path(__file__).parent/'output'/'preview.png')

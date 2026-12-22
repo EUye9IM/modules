@@ -1,7 +1,7 @@
 """静态与运动检查。定位凸点属于弹性接触区。"""
 from build123d import Pos, Box, Compound, Color
 from slider import place
-from parameters import (L,EDGE,SEAT,START,WIDTH,PIN,FOOT,TRAVEL,UNDER,PLAY,
+from parameters import (TRACK,SEAM,OUT,END,EDGE,SEAT,START,WIDTH,PIN,FOOT,TRAVEL,UNDER,PLAY,
                         RELIEF_DEPTH,RELIEF_WIDTH,HOLE,ANGLE,sqrt)
 from build123d import Rot
 
@@ -43,7 +43,16 @@ def verify(body, test, lid, tab):
     # 两侧同时越过定位窝，压入量由弹片吸收。
     contacts = (test & (Pos(2,0,0)*lid)).solids()
     assert len(contacts)==2 and {c.center().Y > 0 for c in contacts} == {True,False}
-    for x in [0.5,*range(1,int(L)+3)]:
+    # 侧边探针只穿过上层包边，测量两处接缝和顶面高度。
+    for sign in (-1,1):
+        probe = Pos(TRACK,sign*(OUT-.65),3.2)*Box(2,.5,1.6)
+        fixed = (test & probe).bounding_box()
+        cap = (lid & probe).bounding_box()
+        assert abs(cap.min.X-fixed.max.X-SEAM) < .001
+        assert abs(cap.max.Z-fixed.max.Z) < .001
+    print(f'两侧接缝 {SEAM} mm，包边顶面齐平')
+    travel = int(END-lid.bounding_box().min.X)+2
+    for x in [.1,.25,.5,*range(1,travel)]:
         check(test,Pos(x,0,0)*closed)
         allowed = [Pos(SEAT+x,sign*EDGE,1)*Box(3.2,1,2) for sign in (-1,1)]
         check(test,Pos(x,0,0)*lid,Compound(children=allowed))
