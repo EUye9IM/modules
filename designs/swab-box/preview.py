@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 from body import body
 from lid import lid
 from slider import slider, place
-from parameters import TRAVEL
+from parameters import INSERT, TRAVEL
 from build123d import Pos
 
 S=2
@@ -42,9 +42,9 @@ b,l,t=body(),lid(),slider()
 test=body(True)
 draw([(b,blue),(l,blue),(place(t),orange)],[.76,-1,.76],5.7,(310,447),(0,0,-51))
 draw([(test,blue),(l,green),(place(t,TRAVEL),orange)],[.12,-.35,2.1],6.7,(947,243),(0,0,0))
-slide=Pos(35,0,0)
-draw([(test,blue),(slide*l,green),(slide*place(t),orange)],[.46,-1,1.15],5.3,(936,657),(17,0,-4))
+slide=Pos(-INSERT,0,6)
+draw([(test,blue),(slide*l,green),(slide*place(t),orange)],[.36,-1,1.5],5.1,(931,666),(-20,0,-3))
 im=Image.fromarray(img).resize((1320,850),Image.Resampling.LANCZOS)
 d=ImageDraw.Draw(im);font=ImageFont.load_default(size=22)
-for p,text in [((50,22),'01   V5.1   /   CLOSED'),((659,22),'02   OPEN   /   6 mm'),((659,447),'03   REFILL   /   SLIDE OUT')]:d.text(p,text,font=font,fill='#193e50')
+for p,text in [((50,22),'01   V5.2   /   CLOSED'),((659,22),'02   OPEN   /   6 mm'),((659,447),'03   REFILL   /   40 mm LEFT + LIFT')]:d.text(p,text,font=font,fill='#193e50')
 im.save(Path(__file__).parent/'output'/'preview.png')
