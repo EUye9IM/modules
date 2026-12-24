@@ -1,4 +1,4 @@
-"""毫米。盒口中心为原点，+X 为大盖抽出方向。"""
+"""毫米。盒口中心为原点，+X 为大盖推入方向。"""
 from math import sqrt
 from build123d import Plane, Polygon, RectangleRounded, Pos, extrude
 
@@ -23,12 +23,13 @@ RIM_IN = HALF_W - SLANT
 BEVEL_SUM = HALF_W + PLATE_TOP - SLANT
 LIP_SUM = BEVEL_SUM + GAP*sqrt(2)
 LIP_TOP = LIP_SUM - (HALF_W-SLANT)
-SEAT, BUMP, SNAP = 12., 1.5, .25
+SEAT, BUMP, SNAP = 12., 1.5, .30
+POCKET_Y = 19.0  # 盒体定位窝中心，兼容 V5.2 盒口
 BUMP_Y = EDGE + SNAP - BUMP
 GUIDE_RADIUS = 5.
 TRAVEL, ANGLE = 9., -135.
 START, PIN, WIDTH, SLOT = 9.25, 5., 3.2, 3.6
-NECK = 3.05
+NECK = 3.10
 FOOT, PLAY, TAB = .5, .22, 1.6
 UNDER = GAP - PLAY - FOOT
 

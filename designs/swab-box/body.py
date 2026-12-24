@@ -1,7 +1,7 @@
 """盒身与测试段共用整圈托边、右端连续压边及定位窝。"""
 from build123d import Box, Pos, Cylinder, extrude, loft
 from parameters import (Y, WALL, BOTTOM, HEIGHT, TEST_HEIGHT, RAIL_START, EDGE, OUT,
-                        LIP_TOP, LIP_SUM, SEAT, BUMP, BUMP_Y, FLARE, END, RIM_IN, outline)
+                        LIP_TOP, LIP_SUM, SEAT, BUMP, POCKET_Y, FLARE, END, RIM_IN, outline)
 
 
 def rails():
@@ -13,7 +13,7 @@ def rails():
                     outline(RIM_IN,LIP_TOP)],ruled=True)
     rail -= channel
     for side in (-1, 1):
-        rail -= Pos(SEAT,side*BUMP_Y,1.05)*Cylinder(BUMP+.15,2.1)
+        rail -= Pos(SEAT,side*POCKET_Y,1.05)*Cylinder(BUMP+.15,2.1)
     return rail
 
 
